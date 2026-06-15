@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile Card Generator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .left-panel {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .right-panel {
+      flex: 1;
+      min-width: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      color: #a78bfa;
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #c4b5fd;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 13px 16px;
+      background: rgba(255,255,255,0.07);
+      border: 1.5px solid rgba(167,139,250,0.25);
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: rgba(255,255,255,0.3);
+    }
+
+    input:focus, textarea:focus {
+      border-color: #a78bfa;
+      background: rgba(255,255,255,0.10);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 8px;
+      letter-spacing: 0.3px;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .error-msg {
+      color: #f87171;
+      font-size: 13px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .profile-card {
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(167,139,250,0.2);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      width: 100%;
+      max-width: 320px;
+      backdrop-filter: blur(10px);
+      display: none;
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.88) translateY(16px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .profile-card.visible {
+      display: block;
+    }
+
+    .profile-card img {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #a78bfa;
+      margin-bottom: 16px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .avatar-placeholder {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 36px;
+      font-weight: 700;
+      color: white;
+      border: 3px solid #a78bfa;
+    }
+
+    .card-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .card-bio {
+      font-size: 14px;
+      color: #c4b5fd;
+      line-height: 1.6;
+    }
+
+    .card-badge {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 5px 14px;
+      background: rgba(167,139,250,0.15);
+      border: 1px solid rgba(167,139,250,0.3);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #a78bfa;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .placeholder-card {
+      text-align: center;
+      color: rgba(255,255,255,0.2);
+    }
+
+    .placeholder-card .icon {
+      font-size: 56px;
+      margin-bottom: 12px;
+    }
+
+    .placeholder-card p {
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+
+    <div class="left-panel">
+      <h1>Profile Card</h1>
+      <p class="subtitle">Fill in your details and generate your card</p>
+
+      <div class="field">
+        <label>Your Name</label>
+        <input type="text" id="name" placeholder="e.g. Alex Johnson" />
+      </div>
+
+      <div class="field">
+        <label>Short Bio</label>
+        <textarea id="bio" placeholder="Tell us a little about yourself..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Photo URL</label>
+        <input type="text" id="image_url" placeholder="https://example.com/your-photo.jpg" />
+      </div>
+
+      <button class="submit-btn" onclick="generateCard()">Generate Profile Card</button>
+      <p class="error-msg" id="error-msg">Please enter your name to continue.</p>
+    </div>
+
+    <div class="right-panel">
+      <div class="placeholder-card" id="placeholder">
+        <div class="icon">🪪</div>
+        <p>Your card will appear here</p>
+      </div>
+
+      <div class="profile-card" id="profile-card">
+        <div id="avatar-area"></div>
+        <div class="card-name" id="card-name"></div>
+        <div class="card-bio" id="card-bio"></div>
+        <span class="card-badge">Profile</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    async function generateCard() {
+      const name = document.getElementById("name").value.trim();
+      const bio = document.getElementById("bio").value.trim();
+      const imageUrl = document.getElementById("image_url").value.trim();
+      const errorMsg = document.getElementById("error-msg");
+
+      if (!name) {
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      errorMsg.style.display = "none";
+
+      const formData = new FormData();
+      formData.append("name", name);
+      formData.append("bio", bio);
+      formData.append("image_url", imageUrl);
+
+      const response = await fetch("/generate", {
+        method: "POST",
+        body: formData
+      });
+
+      const data = await response.json();
+
+      if (data.error) {
+        errorMsg.textContent = data.error;
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      document.getElementById("placeholder").style.display = "none";
+
+      const avatarArea = document.getElementById("avatar-area");
+      if (data.image_url) {
+        avatarArea.innerHTML = `<img src="${data.image_url}" alt="${data.name}" onerror="this.style.display='none'; document.getElementById('avatar-area').innerHTML = '<div class=\\'avatar-placeholder\\'>${data.name[0].toUpperCase()}</div>'" />`;
+      } else {
+        avatarArea.innerHTML = `<div class="avatar-placeholder">${data.name[0].toUpperCase()}</div>`;
+      }
+
+      document.getElementById("card-name").textContent = data.name;
+      document.getElementById("card-bio").textContent = data.bio || "No bio provided.";
+
+      const card = document.getElementById("profile-card");
+      card.classList.remove("visible");
+      void card.offsetWidth;
+      card.classList.add("visible");
+    }
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Enter" && e.target.tagName !== "TEXTAREA") {
+        generateCard();
+      }
+    });
+  </script>
+
+</body>
+</html>
